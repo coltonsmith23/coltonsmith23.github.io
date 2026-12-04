@@ -1,0 +1,28 @@
+
+project:
+  type: website
+  output-dir: docs
+  
+website:
+  title: "Colton Smith"
+  site-url: https://coltonsmith23.github.io/ePortfolio/
+  
+  navbar:
+    right:
+      - text: Home
+        href: index.qmd
+      - text: Projects
+        href: projects.qmd
+      - text: Resume
+        href: resume.qmd
+      - icon: github
+        href: https://github.com/coltonsmith23
+      - icon: linkedin
+        href: https://linkedin.com/in/colton-smith-023b5229b
+        
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    
+editor: visual

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Colton Smith</title>
+<link>https://coltonsmith23.github.io/ePortfolio/</link>
+<atom:link href="https://coltonsmith23.github.io/ePortfolio/index.xml" rel="self" type="application/rss+xml"/>
+<description></description>
+<generator>quarto-1.8.25</generator>
+<lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
+<item>
+  <title>Post With Code</title>
+  <dc:creator>Harlow Malloc</dc:creator>
+  <link>https://coltonsmith23.github.io/ePortfolio/posts/post-with-code/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This is a post with executable code.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span></code></pre></div></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+</div>
+
+
+
+ ]]></description>
+  <category>news</category>
+  <category>code</category>
+  <category>analysis</category>
+  <guid>https://coltonsmith23.github.io/ePortfolio/posts/post-with-code/</guid>
+  <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
+  <media:content url="https://coltonsmith23.github.io/ePortfolio/posts/post-with-code/image.jpg" medium="image" type="image/jpeg"/>
+</item>
+<item>
+  <title>Building Closer to Work: Optimizing Affordable Housing in Chicago</title>
+  <dc:creator>Colton Smith</dc:creator>
+  <dc:creator>Daniel Luzcando</dc:creator>
+  <link>https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p><em>Team project with Daniel Luzcando · INEG 26103: Introduction to Operations Research, Fall 2026</em></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/Slide1.JPG" class="img-fluid figure-img"></p>
+<figcaption>Optimal Housing Development: Chicago, IL</figcaption>
+</figure>
+</div>
+<section id="project-summary-skills-used" class="level2">
+<h2 class="anchored" data-anchor-id="project-summary-skills-used">Project Summary &amp; Skills Used</h2>
+<p>Chicago needs more affordable housing, and the City owns a lot of vacant land that could be used to build it. Most of that land is on the South and West Sides, while most jobs are downtown and on the North Side. If new affordable homes end up far from work, residents spend hours a week on buses and trains, which costs them time, money and job opportunities. So the real question isn’t whether to build, it’s where.</p>
+<p>Daniel and I built a mixed-integer linear program (MILP) that chooses which of 200 vacant city-owned parcels to develop, and how many housing units to build on each, so that 300 new units have the shortest possible job demand-weighted commute while staying within a $120 million budget. We then extended it into a robust model that keeps the plan within budget even if construction costs rise at up to 10 sites. The purpose is to give city planners a clear, data-driven way to decide where new affordable housing does the most good for the people who will live there.</p>
+<p><strong>The data:</strong> parcels and land values are from the City of Chicago’s City-Owned Land Inventory, unit capacities are from the Chicago Zoning Ordinance, construction costs are from HUD’s 2024 Total Development Cost limits, job counts for 30 job centers are from Illinois IDES Where Workers Work (2024), and 6,000 transit travel times computed from CTA schedule data.</p>
+<p><strong>Industrial Engineering concept:</strong> this is a facility location and resource allocation problem: it places limited resources (housing units and budget) at candidate sites to best serve demand (in this case access to jobs). This problem also involves robust decision-making: planning so the solution still holds up when costs turn out worse than expected.</p>
+<p><strong>Skills used and developed:</strong></p>
+<ul>
+<li>Formulating a mixed-integer linear program with binary site decisions and integer unit decisions</li>
+<li>Turning public data into model parameters (zoning → capacity, HUD limits → costs, job counts → demand weights)</li>
+<li>Implementing and solving models in AMPL with CPLEX in Google Colab</li>
+<li>Robust optimization with a budget of uncertainty, and LP duality to keep it linear</li>
+<li>Communicating results with assertion-evidence slides</li>
+</ul>
+</section>
+<section id="project-development-process" class="level2">
+<h2 class="anchored" data-anchor-id="project-development-process">Project Development Process</h2>
+<p><strong>Where we started:</strong> Our original goal was simple: put new housing where commutes are shortest. Early on, we also planned for the robust model to protect against uncertain travel times, because traffic and transit delays are a real part of commuting.</p>
+<p><strong>How the design changed:</strong> After our professor reviewed our first formulation, we rethought how the objective measured commute time and moved simple checks, like parcel eligibility, out of the model and into data preprocessing. We also learned that collecting reliable worst-case travel times for 6,000 trips wasn’t realistic in our time frame. After discussing it as a team, we changed the robust model to protect against cost overruns instead. That uncertainty we could actually support with data: the spread between HUD’s cost limits for different building types.</p>
+<p><strong>Roadblocks and how we solved them:</strong></p>
+<ul>
+<li><strong>Travel times:</strong> we needed a time from every parcel to every job center. We built 6,000 transit travel times from CTA schedule data, matching each parcel to its closest station, and spot-checked them with Google Maps.</li>
+<li><strong>Units piling onto one site:</strong> the first runs put most of the housing on just a few parcels, so we added a cap of 30 units per site to spread it out.</li>
+<li><strong>A budget that didn’t matter:</strong> our first budget was so loose it never limited the solution, so we set a realistic $120 million budget that forces real trade-offs.</li>
+</ul>
+<p><strong>Did it match our expectations?</strong> Not exactly. The final model is smaller and more focused than our first plan. But it’s one we can fully explain, solve, and defend, and the robust results turned out to be one of the most interesting parts of the project.</p>
+</section>
+<section id="key-features-highlights" class="level2">
+<h2 class="anchored" data-anchor-id="key-features-highlights">Key Features &amp; Highlights</h2>
+<section id="the-base-model" class="level3">
+<h3 class="anchored" data-anchor-id="the-base-model">The base model</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/Slide4.JPG" class="img-fluid figure-img"></p>
+<figcaption>Our MILP minimizes demand-weighted travel time within budget and capacity limits.</figcaption>
+</figure>
+</div>
+<p><strong>What it does:</strong> chooses which parcels to develop and how many units to build on each. The objective adds up each unit’s transit time to every job center, weighted by that center’s share of jobs, so parcels near the biggest job centers score better.</p>
+<p><strong>Why it matters:</strong> this is the core of the project. It turns a city planning question (“where should we build?”) into something a solver can answer exactly.</p>
+</section>
+<section id="building-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="building-the-data">Building the data</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/Slide5.JPG" class="img-fluid figure-img"></p>
+<figcaption>Public city, transit and HUD data supply every model parameter.</figcaption>
+</figure>
+</div>
+<p><strong>What it does:</strong> turns five public data sources into every parameter in the model, including 6,000 transit travel times from CTA schedule data.</p>
+<p><strong>Why it matters:</strong> the model’s answer is only as good as its inputs. Using citable public data makes the results credible. Parcels where housing isn’t allowed get a capacity of zero, leaving 926 buildable units.</p>
+</section>
+<section id="the-robust-constraint-code" class="level3">
+<h3 class="anchored" data-anchor-id="the-robust-constraint-code">The robust constraint (code)</h3>
+<pre class="ampl"><code>s.t. robust_budget:
+  sum{i in 1..m}(f[i]*y[i] + c[i]*x[i])
+  + Gamma*pi + sum{i in 1..m} rho[i] &lt;= b;
+s.t. overrun{i in 1..m}:
+  pi + rho[i] &gt;= c_hat[i]*x[i];</code></pre>
+<p><strong>What it does:</strong> <code>Gamma*pi + sum(rho)</code> is the largest cost overrun that could happen at any 10 sites at once, written in linear form using LP duality.</p>
+<p><strong>Why it matters:</strong> this was the most challenging part of the project. It lets the model plan for the worst case while still being a single MILP that CPLEX can solve:</p>
+<pre><code>CPLEX 22.2.0: optimal solution within tolerance; objective 9018.098872
+3635 branching nodes</code></pre>
+</section>
+<section id="the-optimal-plan" class="level3">
+<h3 class="anchored" data-anchor-id="the-optimal-plan">The optimal plan</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/Slide6.JPG" class="img-fluid figure-img"></p>
+<figcaption>The optimal plan places 300 units on 63 sites with a 29-minute average commute.</figcaption>
+</figure>
+</div>
+<p><strong>What it does:</strong> shows the base model’s solution: 300 units on 63 sites, a 29.06-minute average weighted commute, and $117.9M total cost.</p>
+<p><strong>Why it matters:</strong> it shows the model’s logic in action. The solver filled the best-connected sites first, and the 30-unit cap spread the rest across 61 smaller parcels.</p>
+</section>
+<section id="the-price-of-robustness" class="level3">
+<h3 class="anchored" data-anchor-id="the-price-of-robustness">The price of robustness</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/Slide8.JPG" class="img-fluid figure-img"></p>
+<figcaption>Protecting the budget costs about one extra minute of commute per unit.</figcaption>
+</figure>
+</div>
+<p><strong>What it does:</strong> compares the base and robust plans. If 10 sites overrun, the base plan would run $5M over budget, while the robust plan stays within $120M.</p>
+<p><strong>Why it matters:</strong> Protecting the budget only costs about one extra minute of commute per unit (+3.4%), which is cheap insurance for the City.</p>
+</section>
+</section>
+<section id="reflection" class="level2">
+<h2 class="anchored" data-anchor-id="reflection">Reflection</h2>
+<p>The biggest thing I learned from this project is that creating good mathematical models takes a long time. Going into the project, I thought that creating the model would only take a couple of hours, which it did. However, the initial model did not produce good results (i.e., the solver placed all housing units in a few spots) that were realistic for the real world. After refining the model in many different ways, we got more realistic results, but it took a very long time and involved lots of trial and error.</p>
+<p>The part of this project that I am the most proud of is the AMPL code I created. Coming into the Intro to Operations Research course, my computing skills were not that sharp, and creating models in AMPL took a long time for me to get comfortable with. However, the final AMPL model I created for this project did not take too long for me to create, and it produced good results. I am proud of the improvements in my efficiency in programming in AMPL.</p>
+<p>The hardest moment from this project was finding data for the transportation times between site <em>i</em> and job center <em>j</em>. This was difficult because a lot of historical Chicago Transit Authority (CTA) data is under very restricted access. So, instead of using historical data for the transportation times, I used future predictions found on the CTA transit time calculator. I found this site using AI. Thus, I learned from this struggle that finding good data is often difficult for projects like these, and you often have to utilize other resources like AI to search for data for you.</p>
+<p>This project helped me grow immensely as an industrial engineer. It allowed me to develop the vital skill of using real-world data to solve mathematical problems, as I had to adapt my model to account for the complexities and limitations of real-world information. Additionally, it strengthened my ability to communicate technical concepts professionally. I was able to take a large, complex mathematical model and successfully summarize its methodology, results, and implications in an 11-minute presentation. These skills will be invaluable in my future career by allowing me to translate complex data into practical solutions, develop models that address real-world challenges, and effectively communicate my findings to both technical and non-technical audiences. Ultimately, this project taught me that being an effective industrial engineer requires not only strong analytical skills but also the ability to apply those skills to real problems and communicate the results in a meaningful way.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Travel-time uncertainty isn’t modeled.</strong> Our robust model protects the budget, not commute times.</li>
+<li><strong>Commutes are averaged, not assigned.</strong> Each parcel’s travel time is weighted across all job centers rather than assigning each resident to one job.</li>
+<li><strong>Simplified data.</strong> Costs come from HUD limits by building type, we used a 200-parcel sample, and each trip uses one scheduled transit time (8:30 AM).</li>
+</ul>
+<p><strong>AI use:</strong> we used Claude (Anthropic) to help compute travel times from CTA schedule data, introduce the robust model and its duality-based form, debug AMPL issues, and draft materials. We verified travel times against Google Maps and solved every model version ourselves in AMPL.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Operations Research</category>
+  <category>Optimization</category>
+  <category>AMPL</category>
+  <guid>https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/</guid>
+  <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
+  <media:content url="https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/Cover.JPG" medium="image"/>
+</item>
+<item>
+  <title>Welcome To My Blog</title>
+  <dc:creator>Tristan O&#39;Malley</dc:creator>
+  <link>https://coltonsmith23.github.io/ePortfolio/posts/welcome/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This is the first post in a Quarto blog. Welcome!</p>
+<p><img src="https://coltonsmith23.github.io/ePortfolio/posts/welcome/thumbnail.jpg" class="img-fluid"></p>
+<p>Since this post doesn’t specify an explicit <code>image</code>, the first image in the post will be used in the listing page of posts.</p>
+
+
+
+ ]]></description>
+  <category>news</category>
+  <guid>https://coltonsmith23.github.io/ePortfolio/posts/welcome/</guid>
+  <pubDate>Tue, 01 Dec 2026 06:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

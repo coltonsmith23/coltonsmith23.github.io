@@ -1,0 +1,16 @@
+---
+title: "Colton Smith"
+image: [coltonsmith].jpg
+about: My name is Colton Smith, and I am an undergraduate student at the University of Arkansas studying industrial engineering and operations analytics. I am passionate about using my mathematical and analytical skills to improve and optimize processes. I am always looking for opportunities to develop my skills ad learn new things. Welcome to my portfolio, where I showcase a little bit about myself and some of the work I do as an industrial engineering student. 
+  template: jolla
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/[coltonsmith23]
+    - icon: linkedin
+      text: LinkedIn
+      href: https://linkedin.com/in/[colton-smith-023b5229b]
+    - icon: inboxes
+      text: Contact
+      href: mailto:[cts026@uark.edu]
+---

@@ -1,0 +1,23 @@
+{
+  "resume.qmd": {
+    "resume.html": "9031b4d7"
+  },
+  "posts/post-with-code/index.qmd": {
+    "index.html": "028f710a"
+  },
+  "posts/welcome/index.qmd": {
+    "index.html": "a6731deb"
+  },
+  "posts/Chicago Housing Optimization/index.qmd": {
+    "index.html": "9e64d626"
+  },
+  "projects.qmd": {
+    "projects.html": "7dd9773d"
+  },
+  "index.qmd": {
+    "index.html": "3fad838d"
+  },
+  "about.qmd": {
+    "about.html": "bcf34128"
+  }
+}
