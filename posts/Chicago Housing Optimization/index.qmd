@@ -7,7 +7,7 @@ author:
     url: https://dluzcando20.github.io/
 date: "2026-12-04"
 categories: [Operations Research, Optimization, AMPL]
-image: Cover.jpg
+image: Cover.JPG
 format:
   html:
     toc: false
