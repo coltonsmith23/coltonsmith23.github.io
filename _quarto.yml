@@ -2,27 +2,32 @@
 project:
   type: website
   output-dir: docs
-  
+  resources:
+    - coltonsmith_resume.pdf
+
 website:
   title: "Colton Smith"
-  site-url: https://coltonsmith23.github.io/ePortfolio/
-  
+  site-url: https://coltonsmith23.github.io/
   navbar:
-    right:
+    background: light
+    left:
       - text: Home
         href: index.qmd
       - text: Projects
         href: projects.qmd
       - text: Resume
         href: resume.qmd
-      - icon: github
-        href: https://github.com/coltonsmith23
+    right:
       - icon: linkedin
         href: https://linkedin.com/in/colton-smith-023b5229b
-        
+      - icon: github
+        href: https://github.com/coltonsmith23
+
 format:
   html:
-    theme: cosmo
+    theme:
+      light: cosmo
+      dark: darkly
     css: styles.css
-    
+
 editor: visual

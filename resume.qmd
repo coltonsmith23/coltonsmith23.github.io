@@ -1,5 +1,7 @@
 ---
-title: "resume"
-format: html
+title: "Resume"
 ---
 
+<iframe width="800" height="1000" src="coltonsmith_resume.pdf">
+
+</iframe>

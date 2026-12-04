@@ -7,7 +7,7 @@ author:
     url: https://dluzcando20.github.io/
 date: "2026-12-04"
 categories: [Operations Research, Optimization, AMPL]
-image: Cover.JPG
+image: Cover.jpg
 format:
   html:
     toc: false
@@ -16,7 +16,7 @@ format:
 
 *Team project with Daniel Luzcando · INEG 26103: Introduction to Operations Research, Fall 2026*
 
-![Optimal Housing Development: Chicago, IL](Slide1.JPG)
+![Optimal Housing Development: Chicago, IL](Slide%201.jpg)
 
 ## Project Summary & Skills Used
 
@@ -30,23 +30,23 @@ Daniel and I built a mixed-integer linear program (MILP) that chooses which of 2
 
 **Skills used and developed:**
 
-- Formulating a mixed-integer linear program with binary site decisions and integer unit decisions
-- Turning public data into model parameters (zoning → capacity, HUD limits → costs, job counts → demand weights)
-- Implementing and solving models in AMPL with CPLEX in Google Colab
-- Robust optimization with a budget of uncertainty, and LP duality to keep it linear
-- Communicating results with assertion-evidence slides
+-   Formulating a mixed-integer linear program with binary site decisions and integer unit decisions
+-   Turning public data into model parameters (zoning → capacity, HUD limits → costs, job counts → demand weights)
+-   Implementing and solving models in AMPL with CPLEX in Google Colab
+-   Robust optimization with a budget of uncertainty, and LP duality to keep it linear
+-   Communicating results with assertion-evidence slides
 
 ## Project Development Process
 
 **Where we started:** Our original goal was simple: put new housing where commutes are shortest. Early on, we also planned for the robust model to protect against uncertain travel times, because traffic and transit delays are a real part of commuting.
 
-**How the design changed:** After our professor reviewed our first formulation, we rethought how the objective measured commute time and moved simple checks, like parcel eligibility, out of the model and into data preprocessing. We also learned that collecting reliable worst-case travel times for 6,000 trips wasn’t realistic in our time frame. After discussing it as a team, we changed the robust model to protect against cost overruns instead. That uncertainty we could actually support with data: the spread between HUD’s cost limits for different building types.
+**How the design changed:** After our professor reviewed our first formulation, we rethought how the objective measured commute time and moved simple checks, like parcel eligibility, out of the model and into data pre-processing. We also learned that collecting reliable worst-case travel times for 6,000 trips wasn’t realistic in our time frame. After discussing it as a team, we changed the robust model to protect against cost overruns instead. That uncertainty we could actually support with data: the spread between HUD’s cost limits for different building types.
 
 **Roadblocks and how we solved them:**
 
-- **Travel times:** we needed a time from every parcel to every job center. We built 6,000 transit travel times from CTA schedule data, matching each parcel to its closest station, and spot-checked them with Google Maps.
-- **Units piling onto one site:** the first runs put most of the housing on just a few parcels, so we added a cap of 30 units per site to spread it out.
-- **A budget that didn’t matter:** our first budget was so loose it never limited the solution, so we set a realistic \$120 million budget that forces real trade-offs.
+-   **Travel times:** we needed a time from every parcel to every job center. We built 6,000 transit travel times from CTA schedule data, matching each parcel to its closest station, and spot-checked them with Google Maps.
+-   **Units piling onto one site:** the first runs put most of the housing on just a few parcels, so we added a cap of 30 units per site to spread it out.
+-   **A budget that didn’t matter:** our first budget was so loose it never limited the solution, so we set a realistic \$120 million budget that forces real trade-offs.
 
 **Did it match our expectations?** Not exactly. The final model is smaller and more focused than our first plan. But it’s one we can fully explain, solve, and defend, and the robust results turned out to be one of the most interesting parts of the project.
 
@@ -54,7 +54,7 @@ Daniel and I built a mixed-integer linear program (MILP) that chooses which of 2
 
 ### The base model
 
-![Our MILP minimizes demand-weighted travel time within budget and capacity limits.](Slide4.JPG)
+![Our MILP minimizes demand-weighted travel time within budget and capacity limits.](Slide%204.jpg)
 
 **What it does:** chooses which parcels to develop and how many units to build on each. The objective adds up each unit’s transit time to every job center, weighted by that center’s share of jobs, so parcels near the biggest job centers score better.
 
@@ -62,7 +62,7 @@ Daniel and I built a mixed-integer linear program (MILP) that chooses which of 2
 
 ### Building the data
 
-![Public city, transit and HUD data supply every model parameter.](Slide5.JPG)
+![Public city, transit and HUD data supply every model parameter.](Slide%205.jpg)
 
 **What it does:** turns five public data sources into every parameter in the model, including 6,000 transit travel times from CTA schedule data.
 
@@ -70,7 +70,7 @@ Daniel and I built a mixed-integer linear program (MILP) that chooses which of 2
 
 ### The robust constraint (code)
 
-```ampl
+``` ampl
 s.t. robust_budget:
   sum{i in 1..m}(f[i]*y[i] + c[i]*x[i])
   + Gamma*pi + sum{i in 1..m} rho[i] <= b;
@@ -82,14 +82,14 @@ s.t. overrun{i in 1..m}:
 
 **Why it matters:** this was the most challenging part of the project. It lets the model plan for the worst case while still being a single MILP that CPLEX can solve:
 
-```
+```         
 CPLEX 22.2.0: optimal solution within tolerance; objective 9018.098872
 3635 branching nodes
 ```
 
 ### The optimal plan
 
-![The optimal plan places 300 units on 63 sites with a 29-minute average commute.](Slide6.JPG)
+![The optimal plan places 300 units on 63 sites with a 29-minute average commute.](Slide%206.jpg)
 
 **What it does:** shows the base model’s solution: 300 units on 63 sites, a 29.06-minute average weighted commute, and \$117.9M total cost.
 
@@ -97,7 +97,7 @@ CPLEX 22.2.0: optimal solution within tolerance; objective 9018.098872
 
 ### The price of robustness
 
-![Protecting the budget costs about one extra minute of commute per unit.](Slide8.JPG)
+![Protecting the budget costs about one extra minute of commute per unit.](Slide%208.jpg)
 
 **What it does:** compares the base and robust plans. If 10 sites overrun, the base plan would run \$5M over budget, while the robust plan stays within \$120M.
 
@@ -115,8 +115,8 @@ This project helped me grow immensely as an industrial engineer. It allowed me t
 
 ## Limitations
 
-- **Travel-time uncertainty isn’t modeled.** Our robust model protects the budget, not commute times.
-- **Commutes are averaged, not assigned.** Each parcel’s travel time is weighted across all job centers rather than assigning each resident to one job.
-- **Simplified data.** Costs come from HUD limits by building type, we used a 200-parcel sample, and each trip uses one scheduled transit time (8:30 AM).
+-   **Travel-time uncertainty isn’t modeled.** Our robust model protects the budget, not commute times.
+-   **Commutes are averaged, not assigned.** Each parcel’s travel time is weighted across all job centers rather than assigning each resident to one job.
+-   **Simplified data.** Costs come from HUD limits by building type, we used a 200-parcel sample, and each trip uses one scheduled transit time (8:30 AM).
 
 **AI use:** we used Claude (Anthropic) to help compute travel times from CTA schedule data, introduce the robust model and its duality-based form, debug AMPL issues, and draft materials. We verified travel times against Google Maps and solved every model version ourselves in AMPL.

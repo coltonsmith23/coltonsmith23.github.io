@@ -1,31 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/about.html</loc>
+    <loc>https://coltonsmith23.github.io/about.html</loc>
     <lastmod>2026-12-04T20:51:30.074Z</lastmod>
   </url>
   <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/projects.html</loc>
-    <lastmod>2026-12-04T20:55:44.540Z</lastmod>
+    <loc>https://coltonsmith23.github.io/projects.html</loc>
+    <lastmod>2026-12-04T23:01:52.927Z</lastmod>
   </url>
   <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/posts/welcome/index.html</loc>
-    <lastmod>2026-12-04T20:51:30.073Z</lastmod>
+    <loc>https://coltonsmith23.github.io/resume.html</loc>
+    <lastmod>2026-12-04T23:01:52.963Z</lastmod>
   </url>
   <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/resume.html</loc>
-    <lastmod>2026-12-04T21:02:32.554Z</lastmod>
+    <loc>https://coltonsmith23.github.io/posts/Chicago Housing Optimization/index.html</loc>
+    <lastmod>2026-12-04T23:21:40.962Z</lastmod>
   </url>
   <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/posts/post-with-code/index.html</loc>
-    <lastmod>2026-12-04T20:51:30.074Z</lastmod>
-  </url>
-  <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/posts/Chicago Housing Optimization/index.html</loc>
-    <lastmod>2026-12-04T22:31:43.592Z</lastmod>
-  </url>
-  <url>
-    <loc>https://coltonsmith23.github.io/ePortfolio/index.html</loc>
-    <lastmod>2026-12-04T20:51:30.073Z</lastmod>
+    <loc>https://coltonsmith23.github.io/index.html</loc>
+    <lastmod>2026-12-04T22:58:17.388Z</lastmod>
   </url>
 </urlset>
