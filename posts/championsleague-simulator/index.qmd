@@ -1,0 +1,61 @@
+---
+title: "UEFA Champions League Simulutor: A user interface that allows you to build your own UEFA Champions League team and see how it would have performed in the 2025-2026 tournament"
+description: "A large programming project that uses java, SQL, [add more here], to allow a user to build a custom soccer team object that contains a combination of some of the top 100 players from the 21st century. This allows the user to see how a combination of various players might perform together on a team in the UEFA Champions League tournament."
+author:
+  - name: Colton Smith
+  - name: Daniel Luzcando
+    url: https://dluzcando20.github.io/
+  - name: Michael Schultz
+    url: 
+date: "2026-12-04"
+categories: [Java, SQL, Vaadin]
+image: soccerball.jpg
+format:
+  html:
+    toc: false
+    title-block-banner: true
+---
+
+*INEG 22203: Computing Methods for Industrial Engineers II, Fall 2026*
+
+![Team project with Daniel Luzcando, Michael Schultz](soccerball.jpg)
+
+## Step-by-Step Guide
+
+1. **Start a draft.** To start a draft, click the **"Start New Draft →"** button on the home page (which the code routes you to when the website launches) to go to the Draft page.
+2. **Generate a player.** Once you're on the Draft page, click the **"Generate Player"** button. It queries our SQLite database for a random player from the top 100 soccer players of the 21st century and displays that player's name in a box. If that player's position is already full, it re-rolls, so you only get players you still have room for.
+3. **Research (optional).** The **"Research Player"** button opens a scouting page for the currently generated player in a new tab. It does this by querying advanced stats from our database and creating a custom page dedicated to analyzing that data. It has the player's full club match history, where every column can be filtered, and you can chart comparisons between any two stats (e.g., goals and games played). This page is designed to help you learn more about a generated player before you decide whether to add them to your team.
+4. **Add or skip.** If you click **"Add Player to Squad"**, the generated player is added to a team object displayed in a table at the bottom of the Draft page. Clicking **"Skip Player"** clears the player's name so that you can generate a new one, but you only get 3 skips during the draft, which adds some strategy to it.
+5. **Complete the draft.** Keep adding players until you have 11 players in total on your team. A notification will appear on the Draft page when the team object reaches 11 players and the table is full.
+6. **Simulate.** Click the **"Simulate Season"** button to open the Simulation page (the code routes the Draft page to it). Then click **"Run Simulation"** to put your team through the simulation. After the simulation runs 10,000 times, stats on the squad's average performance are displayed (e.g., the percentage of seasons the team won the Champions League). Each squad gets one run, but you can start over by clicking the **"Draft a New Squad"** button at the end of the simulation.
+
+## Interpretation of Simulation
+
+When you click **"Run Simulation"**, the code puts your drafted squad in place of FK Kairat in the real 2025-26 Champions League. Your team plays Kairat's 8 league-phase games and then continues into the play-offs and knockout rounds, just like a real club would.
+
+- **How your team's strength is modeled:** before any games are played, the code gives every real club in the tournament an attack rating and a defense rating based on its actual results this season. Your team's ratings are calculated from the best-ever FIFA ratings of the 11 players you drafted:
+  - **Attack** = 60% forwards + 40% midfielders
+  - **Defense** = 60% defenders + 40% goalkeeper
+
+- **How matches are played:** each team's goals are drawn at random, weighted by those ratings, so stronger teams usually win but upsets still happen. The tournament follows UEFA's real format for the tournament: a league stage, a playoff/knockout play in stage, and a final knockout stage. 
+- **Why 10,000 runs:** a single season comes down to a lot of luck. That's why the code simulates the whole tournament 10,000 times and averages the results, so the stats reflect how good your team actually is.
+
+**Reading your results:**
+- **Avg. League Points / Avg. Position:** how your team usually did in the league phase. Finishing **1st–8th** sends you straight to the Round of 16, **9th–24th** means you have to win a play-off first, and **25th or lower** means you're eliminated.
+- **Finished Top 8:** the percentage of seasons your team skipped the play-offs.
+- **Won the Title:** the percentage of seasons your team won the Champions League. This is the number compared against the site's saved **Best Record**, so it's the one to beat.
+- **Road to the Final:** the percentage of seasons your team reached each round. The bars always get shorter as you go, because every round knocks teams out.
+
+## How the Data Stays Up to Date
+
+All of the site's data (player stats, match history, market values and the 2025-26 Champions League results) lives in our SQLite database. Real soccer data keeps changing, so we built a separate updater program that refreshes the database automatically. Users never have to do anything.
+
+- **When it runs:** a scheduler built into the site runs the updater at 3 AM on the 1st of every month. The site also checks the database's update log every time it starts. If the last update was more than 30 days ago, it updates right away. That way the data catches up even if the site was offline when the monthly update was supposed to run.
+- **What it downloads:** the newest public Transfermarkt datasets (appearances, market values, transfers, games and clubs) and the latest Champions League fixtures and results.
+- **Filtering:** the full Transfermarkt dataset has millions of rows, but the updater only keeps rows connected to our top 100 players, along with the games, clubs and competitions they appear in. This keeps the database small and fast.
+- **No duplicates:** the updater uses "upserts". If a row already exists (for example, a match a player already has stats for), it's updated with the new values. If it's new, it's added. Running the updater twice never creates duplicate data.
+- **Re-ranking:** after new data comes in, the updater recalculates each player's score (75% peak FIFA rating, 25% peak market value) and re-ranks the top 100. Ranks can shift if a player's market value hits a new peak.
+- **Safety:** before every update, the updater saves a backup copy of the database and keeps only the 3 most recent backups. Every run is recorded in an update log table showing when it ran and how many rows changed. The update also runs in the background, so the site keeps working normally while it happens.
+
+**Limitation:** the database can only be as current as its sources. Those datasets are published as periodic snapshots, not a live feed, so an update only brings in new stats once the source has released a new version.
+This goes well between “How to Draft Your Team” and “Interpretation of Simulation”, or at the end as its own technical section. It uses the same voice and leaves out class names, like the rest of the page.
