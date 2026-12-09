@@ -19,5 +19,8 @@
   },
   "about.qmd": {
     "about.html": "bcf34128"
+  },
+  "posts/championsleague-simulator/index.qmd": {
+    "index.html": "82565b1d"
   }
 }
