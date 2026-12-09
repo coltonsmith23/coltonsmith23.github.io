@@ -6,6 +6,7 @@ author:
   - name: Daniel Luzcando
     url: https://dluzcando20.github.io/
   - name: Michael Schultz
+    url: https://michael-schultz1.quarto.pub/michael-schultz/
 date: "2026-12-08"
 categories: [Java, SQL/SQLite, Web Development]
 image: soccerball.jpg
